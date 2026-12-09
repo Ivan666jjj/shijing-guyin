@@ -60,7 +60,7 @@ const L=[{"letter":"幫","qiyin":"唇","sub":"重唇","qingzhuo":"全清","place
 const $=s=>document.querySelector(s);
 const QZ={'全清':'qq','次清':'','全濁':'','次濁':''};
 let curAudio=null;
-function play(id,btn){ if(curAudio){curAudio.pause();} const a=new Audio('audio/'+id+'.ogg'); a.play().catch(()=>{}); curAudio=a; if(btn){btn.style.background='#2a241d';btn.style.color='#f7f3ea';a.onended=()=>{btn.style.background='';btn.style.color='';};} }
+function play(id,btn){ if(curAudio){curAudio.pause();} const a=new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main/audio/syl/zhiyan/'+id+'.mp3'); a.play().catch(()=>{ new Audio('audio/'+id+'.ogg').play().catch(()=>{}); }); curAudio=a; if(btn){btn.style.background='#2a241d';btn.style.color='#f7f3ea';a.onended=()=>{btn.style.background='';btn.style.color='';};} }
 function exHTML(list){ return '<div class="ex">'+list.map(e=>'<button data-id="'+e.id+'">'+e.ch+'</button>').join('')+'</div>'; }
 function renderLetters(){ const g={}; L.forEach(x=>{ (g[x.qiyin+'·'+x.sub]=g[x.qiyin+'·'+x.sub]||[]).push(x); });
  let h=''; for(const k in g){ h+='<div class="sec-title">'+k+'</div><div class="cards">';

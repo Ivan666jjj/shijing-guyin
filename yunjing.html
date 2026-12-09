@@ -56,7 +56,7 @@ async function jget(path){ try{ const r=await fetch(DBASE+path); if(!r.ok) throw
 function okZ(n){ return META && META.trans[n] && (!she || META.trans[n].she.split('/').includes(she)); }
 function nextZ(step){ let n=z; for(let i=0;i<43;i++){ n=((n-1+step+43)%43)+1; if(okZ(n)) return n; } return z; }
 async function loadZ(n){ if(ZC[n]) return; ZC[n]=await jget('yunjing/'+String(n).padStart(2,'0')+'.json'); }
-function play(id){ if(!id) return; if(curA) curA.pause(); curA=new Audio('audio/'+id+'.ogg'); curA.play().catch(()=>{}); }
+function play(id){ if(!id) return; if(curA) curA.pause(); curA=new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main/audio/syl/zhiyan/'+id+'.mp3'); const a=curA; a.play().catch(()=>{ curA=new Audio('audio/'+id+'.ogg'); curA.play().catch(()=>{}); }); }
 function render(){ const t=META.trans[z]||{}; $('#zlabel').textContent='第 '+z+' 轉'; $('#zsel').value=z;
  $('#meta').textContent=(t.she||'')+'攝 · 韻目 '+(t.yuns||'')+' · '+(t.kai||'')+' · 等 '+(t.deng||'')+' · '+t.n+' 字';
  const by={}; ((ZC[z]&&ZC[z].cells)||[]).forEach(x=>{ by[x.r+','+x.c]=x; });
