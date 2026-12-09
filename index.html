@@ -134,7 +134,7 @@ const isC=c=>/[\u3400-\u9fff\uf900-\ufaff]/.test(c);
 function parsePos(p){const m=/^(.)(開|合)?([一二三四])([ABC])?(.+?)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',r:m[4]||'',y:m[5],t:m[6]}:{m:p,k:'',d:'',r:'',y:'',t:''}}
 let PAUDIO={},paCur=null;
 async function loadPoemAudio(){ try{ PAUDIO=await fetch('data/poem_audio.json').then(r=>r.json()); }catch(e){ PAUDIO={}; } }
-const AUDIO_BASE='https://cdn.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main';
+const AUDIO_BASE='https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main';
 function playPoem(id,v,btn){ const p=PAUDIO[id]&&PAUDIO[id][v]; if(!p) return;
  if(paCur){ paCur.pause(); document.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('on')); }
  const a=new Audio(AUDIO_BASE+'/'+p.path);
