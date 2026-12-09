@@ -1,50 +1,56 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>詩經古音</title>
+<title>詩文古音 · 詩經與楚辭</title>
 <style>
 :root{--paper:#f7f2e8;--ink:#221d17;--soft:#6f6353;--line:#dccfb8;--accent:#8a3b2e;--hl:#efe0c0;--card:#fdfaf3}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{min-height:100vh;display:flex;flex-direction:column}
-.view{flex:1}
-footer{margin-top:auto}
-aside:empty{display:none}
-body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.85}
-header{padding:26px 26px 0}
+body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.85;min-height:100vh;display:flex;flex-direction:column}
+.view{flex:1}footer{margin-top:auto}aside:empty{display:none}
+header{padding:24px 26px 0}
 .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-h1{margin:0;font-size:27px;letter-spacing:.16em;font-weight:600}
+h1{margin:0;font-size:26px;letter-spacing:.16em;font-weight:600}
 .sub{color:var(--soft);font-size:12.5px;letter-spacing:.06em}
-.tabs{display:flex;gap:2px;margin-top:16px;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px;margin-top:14px;border-bottom:1px solid var(--line)}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 16px;font:inherit;font-size:14.5px;color:var(--soft);cursor:pointer;letter-spacing:.08em}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
 .view{display:none}.view.on{display:block}
 .wrap{display:flex;align-items:flex-start}
-nav{width:186px;flex:none;padding:18px 14px;border-right:1px solid var(--line);position:sticky;top:0;max-height:100vh;overflow:auto}
-.grP{font-size:11.5px;color:var(--soft);letter-spacing:.12em;margin:12px 4px 4px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:6px 8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;border-radius:4px}
-nav button:hover{background:var(--hl)} nav button.on{color:var(--accent);font-weight:600;background:var(--hl)}
-main{flex:1;min-width:0;padding:22px 32px 90px;max-width:720px}
-.poem-title{font-size:22px;letter-spacing:.1em;margin:4px 0 2px}
-.poem-src{color:var(--soft);font-size:12.5px;margin-bottom:18px}
-.sec{margin-bottom:22px}
+nav{width:210px;flex:none;padding:14px 12px;border-right:1px solid var(--line);position:sticky;top:0;max-height:100vh;overflow:auto}
+nav input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;font:inherit;font-size:13.5px;margin-bottom:8px}
+.gp{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;padding:7px 6px;font:inherit;font-size:13px;color:var(--soft);cursor:pointer;letter-spacing:.08em;border-radius:4px}
+.gp:hover{background:var(--hl)}
+.gp .n{font-size:11px;color:#a2947f}
+.gp .car{font-size:10px}
+.gitems{display:none;margin:2px 0 8px}
+.gitems.open{display:block}
+.gitems button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 10px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;border-radius:3px}
+.gitems button:hover{background:var(--hl)}
+.gitems button.on{color:var(--accent);font-weight:600;background:var(--hl)}
+main{flex:1;min-width:0;padding:20px 30px 60px;max-width:700px}
+.wtitle{font-size:23px;letter-spacing:.1em;margin:2px 0 2px}
+.wmeta{color:var(--soft);font-size:12.5px;margin-bottom:16px}
+.sec{margin-bottom:20px}
 .sec .lab{font-size:11.5px;color:var(--soft);letter-spacing:.08em;margin-bottom:2px}
-.line{font-size:21px;letter-spacing:.05em}
+.line{font-size:20.5px;letter-spacing:.05em}
 .ch{cursor:pointer;padding:0 1px;border-radius:2px}
 .ch:hover{background:var(--hl)}
 .ch.rh{background:linear-gradient(transparent 64%, #e6cfa0 64%)}
-aside{width:338px;flex:none;border-left:1px solid var(--line);padding:20px 20px 60px;position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--card)}
+.pager{display:flex;justify-content:space-between;margin-top:26px;color:var(--soft);font-size:13px}
+.pager button{background:none;border:1px solid var(--line);border-radius:4px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+aside{width:330px;flex:none;border-left:1px solid var(--line);padding:20px;position:sticky;top:0;max-height:100vh;overflow:auto;background:var(--card)}
 aside h2{font-size:13px;margin:0 0 8px;letter-spacing:.12em;color:var(--soft);font-weight:600}
-.big{font-size:50px;line-height:1.1;margin:0 0 6px}
-.rd{border-top:1px dashed var(--line);padding:11px 0}
-.fq{font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.chips{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0}
+.big{font-size:48px;line-height:1.1;margin:0 0 6px}
+.rd{border-top:1px dashed var(--line);padding:10px 0}
+.fq{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
 .chip{font-size:11.5px;border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--soft)}
-.ipa{font-family:"Charis SIL","Doulos SIL","Times New Roman",serif;font-size:14.5px;margin:5px 0}
+.ipa{font-family:"Charis SIL","Doulos SIL","Times New Roman",serif;font-size:14px;margin:4px 0}
 .ipa b{font-weight:600;color:var(--accent);font-family:inherit;font-size:11.5px;letter-spacing:.06em;margin-right:6px}
 .small{font-size:12px;color:var(--soft);line-height:1.7}.muted{color:#9d9077}
-.play{border:1px solid var(--line);background:#fffdf8;border-radius:50%;width:26px;height:26px;line-height:1;cursor:pointer;color:var(--accent);font-size:12px}
+.play{border:1px solid var(--line);background:#fffdf8;border-radius:50%;width:25px;height:25px;line-height:1;cursor:pointer;color:var(--accent);font-size:12px}
 .play:hover{background:var(--hl)}
-.searchbox{display:flex;gap:8px;margin:18px 0 12px}
+.searchbox{display:flex;gap:8px;margin:16px 0 12px}
 .searchbox input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;font:inherit;font-size:15px}
 .searchbox button{padding:0 16px;border:1px solid var(--line);background:#fffdf8;border-radius:4px;font:inherit;cursor:pointer;color:var(--accent)}
 .grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
@@ -55,52 +61,78 @@ aside h2{font-size:13px;margin:0 0 8px;letter-spacing:.12em;color:var(--soft);fo
 .fqbox .op{color:var(--soft)}
 .result{margin-top:14px}
 .note{font-size:12px;color:var(--soft);margin-top:10px}
-footer{border-top:1px solid var(--line);padding:18px 26px 60px;color:var(--soft);font-size:11.5px;line-height:1.9}
+footer{border-top:1px solid var(--line);padding:18px 26px 55px;color:var(--soft);font-size:11.5px;line-height:1.9}
 footer a{color:var(--accent);text-decoration:none}
-@media(max-width:900px){nav{display:none}aside{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}main{padding:18px}.wrap{display:block}}
+@media(max-width:900px){nav{display:none}aside{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}main{padding:16px}.wrap{display:block}}
 </style></head><body>
-<header><div class="brand"><h1>詩經古音</h1><span class="sub">《廣韻》音系 · 王力／潘悟雲擬音 · 五篇</span></div>
+<header><div class="brand"><h1>詩文古音</h1><span class="sub">《廣韻》音系 · 王力／潘悟雲擬音 · 詩經 305 篇 · 楚辭 17 篇</span></div>
 <div class="tabs"><button class="tab on" data-v="poem">詩文</button><button class="tab" data-v="dict">字表</button><button class="tab" data-v="fq">反切</button></div></header>
 
 <div class="view on" id="v-poem"><div class="wrap"><nav id="nav"></nav><main id="main"></main><aside id="panel"><h2>字音</h2><p class="small muted">點擊詩中的字，查看《廣韻》反切、音韻地位與擬音，並可試聽示意讀法。</p></aside></div></div>
-<div class="view" id="v-dict"><div class="wrap"><main style="max-width:900px"><div class="searchbox"><input id="dq" placeholder="輸入漢字或反切，如 雎 / 七余"><button id="dbtn">查</button></div><div id="dgrid" class="grid"></div><div id="dinfo" class="note">輸入單字查其《廣韻》音；輸入多字則列出字表中所收之字。</div></main><aside id="panel2"></aside></div></div>
-<div class="view" id="v-fq"><div class="wrap"><main style="max-width:900px"><div class="fqbox"><input id="up" maxlength="1" placeholder="上"><span class="op">＋</span><input id="low" maxlength="1" placeholder="下"><span class="op">＝</span><button class="play" id="fqbtn" style="width:auto;border-radius:6px;padding:0 16px;height:34px">拼讀</button></div><div id="fqout" class="result note">上字取聲母，下字取韻母與聲調。例：東，德紅切。</div></main><aside id="panel3"></aside></div></div>
+<div class="view" id="v-dict"><div class="wrap"><main style="max-width:900px"><div class="searchbox"><input id="dq" placeholder="輸入漢字，如 雎"><button id="dbtn">查</button></div><div id="dgrid" class="grid"></div><div id="dinfo" class="note">輸入單字查其《廣韻》音；輸入多字則列出字表中所收之字。</div></main><aside id="panel2"></aside></div></div>
+<div class="view" id="v-fq"><div class="wrap"><main style="max-width:900px"><div class="fqbox"><input id="up" maxlength="1" placeholder="上"><span class="op">＋</span><input id="low" maxlength="1" placeholder="下"><span class="op">＝</span><button class="play" id="fqbtn" style="width:auto;border-radius:6px;padding:0 16px;height:34px">拼讀</button></div><div id="fqout" class="result note">上字取聲母，下字取韻母與聲調。例：東，德紅切。</div></main></div></div>
 
-<footer>數據：《廣韻》反切與音韻地位取自 <a href="https://github.com/nk2028/tshet-uinh-data">tshet-uinh-data</a>（CC0）；王力、潘悟雲擬音由 <a href="https://github.com/nk2028/tshet-uinh-examples">tshet-uinh-examples</a>（MIT）推導；詩文取自 Project Gutenberg（Public Domain）；韻部據郭錫良《漢字古音表稿》。<br>
+<footer>詩文：Project Gutenberg《詩經》（PD）、維基文庫《楚辭》（PD-old）；《廣韻》數據 <a href="https://github.com/nk2028/tshet-uinh-data">tshet-uinh-data</a>（CC0）；擬音 <a href="https://github.com/nk2028/tshet-uinh-examples">tshet-uinh-examples</a>（MIT）；韻部據郭錫良《漢字古音表稿》。<br>
 音頻為 eSpeak 音素拼接之<b>示意讀法</b>：只擬音節，未擬調值；中古音不等於《詩經》時代實際語音。</footer>
 <script>
-let POEMS=null, DICT=null, META=null, AUDIO=null;
+let W=null, DICT=null, META=null, AUDIO=null;
 const $=s=>document.querySelector(s);
-async function load(name){ if(name==='poems'&&POEMS)return POEMS; if(name==='dict'&&DICT)return DICT; if(name==='meta'&&META)return META; if(name==='audio'&&AUDIO)return AUDIO;
-  const j=await fetch('data/'+name+'.json').then(r=>r.json()); if(name==='poems')POEMS=j; if(name==='dict')DICT=j; if(name==='meta')META=j; if(name==='audio')AUDIO=j; return j; }
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function load(n){ if(n==='works'&&W)return W; if(n==='dict'&&DICT)return DICT; if(n==='meta'&&META)return META; if(n==='audio'&&AUDIO)return AUDIO;
+ const j=await fetch('data/'+n+'.json').then(r=>r.json()); if(n==='works')W=j; if(n==='dict')DICT=j; if(n==='meta')META=j; if(n==='audio')AUDIO=j; return j; }
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const isC=c=>/[\u3400-\u9fff\uf900-\ufaff]/.test(c);
-function parsePos(p){const m=/^(.)([開合])?([一二三四])?(.+)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',y:m[4],t:m[5]}:{m:p,k:'',d:'',y:'',t:''}}
-function audioURL(id){ return 'audio/'+id+'.ogg'; }
-function play(id){ const a=new Audio(audioURL(id)); a.play().catch(()=>{ const b=new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin@main/audio/'+id+'.ogg'); b.play().catch(()=>{}); }); }
+function parsePos(p){const m=/^(.)([開合])?([一二三四五六七八九])?(.+)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',y:m[4],t:m[5]}:{m:p,k:'',d:'',y:'',t:''}}
+function play(id){ const a=new Audio('audio/'+id+'.ogg'); a.play().catch(()=>{ new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin@main/audio/'+id+'.ogg').play().catch(()=>{}); }); }
 
-/* ---------- 詩文 ---------- */
-let cur=0;
-async function initPoem(){ await load('poems'); renderNav(); renderPoem(); }
-function renderNav(){ const nav=$('#nav'); nav.innerHTML='';
-  const groups={}; POEMS.forEach((p,i)=>{(groups[p.guo]=groups[p.guo]||[]).push([p,i])});
-  for(const g in groups){ const t=document.createElement('div'); t.className='grP'; t.textContent=g; nav.appendChild(t);
-    groups[g].forEach(([p,i])=>{const b=document.createElement('button');b.textContent=p.title;b.className=i===cur?'on':'';b.onclick=()=>{cur=i;renderNav();renderPoem();};nav.appendChild(b);}); }
+/* 詩文 */
+let cur=0, filter='', openG=new Set(['周南']);
+async function initPoem(){ await load('works'); renderNav(); renderPoem(); }
+function groupsOf(){ const order=[],map=new Map();
+  for(const w of W.works){ if(!map.has(w.group)){map.set(w.group,[]);order.push(w.group);} map.get(w.group).push(w); }
+  return {order,map};
 }
-function renderPoem(){ const p=POEMS[cur]; let h='<div class="poem-title">'+esc(p.title)+'</div><div class="poem-src">'+esc(p.guo)+'</div>';
-  p.chapters.forEach(ch=>{ h+='<div class="sec"><div class="lab">'+(ch.bu?('韻部 '+esc(ch.bu)):'')+'</div>';
-    ch.lines.forEach(line=>{h+='<div class="line">'; for(const c of line){ if(isC(c)){const rh=ch.rhyme.includes(c);
-      h+='<span class="ch'+(rh?' rh':'')+'" data-c="'+c+'" title="'+(rh?'上古韻部：'+esc(ch.bu):'')+'">'+c+'</span>';} else h+=esc(c);} h+='</div>';});
+function renderNav(){ const {order,map}=groupsOf(); const nav=$('#nav');
+  nav.innerHTML='<input id="nq" placeholder="搜篇名／作者" value="'+esc(filter)+'">';
+  const q=filter.trim();
+  if(q){ // 平铺搜索
+    const hits=W.works.map((w,i)=>[w,i]).filter(([w])=>w.title.includes(q)||(w.meta||'').includes(q));
+    const box=document.createElement('div'); box.className='gitems open';
+    hits.slice(0,80).forEach(([w,i])=>{ const b=document.createElement('button'); b.textContent=w.title+'（'+w.group+'）'; b.className=i===cur?'on':''; b.onclick=()=>goto(i); box.appendChild(b); });
+    nav.appendChild(box);
+  } else {
+    order.forEach(g=>{ const arr=map.get(g); const h=document.createElement('button'); h.className='gp';
+      h.innerHTML='<span>'+esc(g)+'</span><span class="n">'+arr.length+' <span class="car">'+(openG.has(g)?'▾':'▸')+'</span></span>';
+      h.onclick=()=>{ openG.has(g)?openG.delete(g):openG.add(g); renderNav(); };
+      nav.appendChild(h);
+      const box=document.createElement('div'); box.className='gitems'+(openG.has(g)?' open':'');
+      arr.forEach(w=>{ const i=W.works.indexOf(w); const b=document.createElement('button'); b.textContent=w.title; b.className=i===cur?'on':''; b.onclick=()=>goto(i); box.appendChild(b); });
+      nav.appendChild(box);
+    });
+  }
+  $('#nq').addEventListener('input',e=>{ filter=e.target.value; renderNav(); setTimeout(()=>{const el=$('#nq'); if(el){el.focus(); el.selectionStart=el.value.length;}},0); });
+}
+function goto(i){ cur=i; const w=W.works[i]; openG.add(w.group); renderNav(); renderPoem(); window.scrollTo({top:0}); }
+function renderPoem(){ const w=W.works[cur];
+  let h='<div class="wtitle">'+esc(w.title)+'</div><div class="wmeta">'+esc(w.kind)+(w.meta?(' · '+esc(w.meta)):'')+'</div>';
+  w.chapters.forEach((lines,ci)=>{ const lab=w.ch_bus&&w.ch_bus[ci]?('第'+(ci+1)+'章 · 韻部 '+esc(w.ch_bus[ci])):('第'+(ci+1)+'章');
+    h+='<div class="sec"><div class="lab">'+lab+'</div>';
+    lines.forEach(line=>{ h+='<div class="line">'; for(const c of line){ if(isC(c)){ const rh=(w.rhyme||[]).includes(c);
+      h+='<span class="ch'+(rh?' rh':'')+'" data-c="'+c+'" title="'+(rh?('韻腳 · 韻部 '+(w.bus||[]).join('/')):'')+'">'+c+'</span>'; } else h+=esc(c);} h+='</div>'; });
     h+='</div>'; });
-  $('#main').innerHTML=h; $('#main').querySelectorAll('.ch').forEach(el=>el.onclick=()=>show(el.dataset.c,'#panel'));
+  if((w.bus||[]).length) h+='<div class="note">本篇韻部：'+esc(w.bus.join('、'))+'（韻腳以底色標出；據郭錫良《漢字古音表稿》韻譜）</div>';
+  h+='<div class="pager"><button id="pv">← 上一篇</button><span>'+esc(w.group)+'</span><button id="nx">下一篇 →</button></div>';
+  $('#main').innerHTML=h;
+  $('#main').querySelectorAll('.ch').forEach(el=>el.onclick=()=>show(el.dataset.c,'#panel'));
+  $('#pv').onclick=()=>goto((cur-1+W.works.length)%W.works.length);
+  $('#nx').onclick=()=>goto((cur+1)%W.works.length);
 }
-/* ---------- 字音面板 ---------- */
-async function show(ch,sel){ await load('dict'); await load('meta'); await load('audio'); const A=new Set(AUDIO); const rs=DICT[ch]||[];
+/* 字音面板 */
+async function show(ch,sel){ await Promise.all([load('dict'),load('meta'),load('audio')]); const A=new Set(AUDIO); const rs=DICT[ch]||[];
   let h='<h2>字音</h2><div class="big">'+esc(ch)+'</div>';
-  if(!rs.length){h+='<p class="small muted">《廣韻》未收此字。</p>';$(sel).innerHTML=h;return;}
+  if(!rs.length){ h+='<p class="small muted">《廣韻》未收此字。</p>'; $(sel).innerHTML=h; return; }
   rs.forEach((r,i)=>{ const [id,fq,pos]=r; const d=parsePos(pos); const rec=META.rec[id]||{};
     h+='<div class="rd">'+(i?'<div class="small muted">又音</div>':'');
-    h+='<div class="fq">'+esc(fq)+'切 '+(A.has(id)?'<button class="play" title="播放示意音" onclick="play(\''+id+'\')">▶</button>':'')+'</div>';
+    h+='<div class="fq">'+esc(fq)+'切 '+(A.has(id)?'<button class="play" onclick="play(\''+id+'\')">▶</button>':'')+'</div>';
     h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
     if(rec.wl)h+='<div class="ipa"><b>王力</b>'+esc(rec.wl)+'</div>';
     if(rec.pan)h+='<div class="ipa"><b>潘悟雲</b>'+esc(rec.pan)+'</div>';
@@ -108,48 +140,46 @@ async function show(ch,sel){ await load('dict'); await load('meta'); await load(
     h+='</div>'; });
   $(sel).innerHTML=h;
 }
-/* ---------- 字表 ---------- */
+/* 字表 */
 $('#dbtn').onclick=dictSearch; $('#dq').addEventListener('keydown',e=>{if(e.key==='Enter')dictSearch();});
 async function dictSearch(){ await load('dict'); const q=$('#dq').value.trim(); const grid=$('#dgrid'); const info=$('#dinfo');
-  if(!q){grid.innerHTML='';info.textContent='請輸入。';return;}
-  if(q.length===1 && DICT[q]){ show(q,'#panel2'); info.textContent=''; grid.innerHTML=''; return; }
+  if(!q){ grid.innerHTML=''; info.textContent='請輸入。'; return; }
+  if(q.length===1 && DICT[q]){ await show(q,'#panel2'); info.textContent=''; grid.innerHTML=''; return; }
   const hits=Object.keys(DICT).filter(c=>c===q||c.includes(q)).slice(0,240);
-  grid.innerHTML=''; hits.forEach(c=>{const b=document.createElement('button');b.className='gc';b.textContent=c;b.onclick=()=>show(c,'#panel2');grid.appendChild(b);});
+  grid.innerHTML=''; hits.forEach(c=>{ const b=document.createElement('button'); b.className='gc'; b.textContent=c; b.onclick=()=>show(c,'#panel2'); grid.appendChild(b); });
   info.textContent='命中 '+hits.length+' 字'+(hits.length>=240?'（僅列前 240）':'');
 }
-/* ---------- 反切 ---------- */
+/* 反切 */
 $('#fqbtn').onclick=fqGo; ['#up','#low'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')fqGo();}));
-async function fqGo(){ await load('dict'); await load('meta'); await load('audio'); const A=new Set(AUDIO); const up=$('#up').value.trim(), low=$('#low').value.trim(); const out=$('#fqout');
-  if(up.length!==1||low.length!==1){out.innerHTML='請各輸入一個字。';return;}
-  let h='';
-  const ids=(META.fidx[up+low]||[]);
-  if(ids.length){ ids.slice(0,4).forEach(id=>{ const f=META.fan[id], r=META.rec[id]; const d=parsePos(r.pos);
-    h+='<div class="rd"><div class="fq">'+esc(up+low)+'切＝'+esc(r.head||'')+' <button class="play" onclick="play(\''+id+'\')">▶</button></div>';
+async function fqGo(){ await Promise.all([load('dict'),load('meta'),load('audio')]); const A=new Set(AUDIO);
+  const up=$('#up').value.trim(), low=$('#low').value.trim(), out=$('#fqout');
+  if(up.length!==1||low.length!==1){ out.innerHTML='請各輸入一個字。'; return; }
+  let h=''; const ids=(META.fidx[up+low]||[]);
+  if(ids.length){ ids.slice(0,4).forEach(id=>{ const r=META.rec[id]; const d=parsePos(r.pos); const f=META.fan[id];
+    h+='<div class="rd"><div class="fq">'+esc(up+low)+'切＝'+esc(r.head||'')+' '+(A.has(id)?'<button class="play" onclick="play(\''+id+'\')">▶</button>':'')+'</div>';
     h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
     h+='<div class="ipa"><b>王力</b>'+esc(r.wl||'')+'　<b>潘悟雲</b>'+esc(r.pan||'')+'</div></div>'; });
   } else {
     const ru=DICT[up], rl=DICT[low];
     if(!ru||!rl){ out.innerHTML='字表中查不到「'+esc(!ru?up:low)+'」。'; return; }
-    const pu=parsePos(ru[0][2]), pl=parsePos(rl[0][2]);
-    const pos=pu.m+pl.k+pl.d+pl.y+pl.t; const id=META.pos2id[pos];
+    const pu=parsePos(ru[0][2]), pl=parsePos(rl[0][2]); const pos=pu.m+pl.k+pl.d+pl.y+pl.t; const id=META.pos2id[pos];
     h+='<div class="rd"><div class="fq">'+esc(up)+'（'+esc(ru[0][2])+'）＋'+esc(low)+'（'+esc(rl[0][2])+'）</div>';
     h+='<div class="chips">'+(pu.m?'<span class="chip">母 '+esc(pu.m)+'</span>':'')+(pl.k?'<span class="chip">'+esc(pl.k)+'</span>':'')+(pl.d?'<span class="chip">'+esc(pl.d)+'等</span>':'')+(pl.y?'<span class="chip">韻 '+esc(pl.y)+'</span>':'')+(pl.t?'<span class="chip">'+esc(pl.t)+'聲</span>':'')+'</div>';
-    if(id){ const r=META.rec[id]; h+='<div class="ipa"><b>王力</b>'+esc(r.wl||'')+'　<b>潘悟雲</b>'+esc(r.pan||'')+' <button class="play" onclick="play(\''+id+'\')">▶</button></div>'; }
+    if(id){ const r=META.rec[id]; h+='<div class="ipa"><b>王力</b>'+esc(r.wl||'')+'　<b>潘悟雲</b>'+esc(r.pan||'')+' '+(A.has(id)?'<button class="play" onclick="play(\''+id+'\')">▶</button>':'')+'</div>'; }
     else h+='<div class="small">該組合在《廣韻》中無對應小韻，故無擬音。</div>';
     if(pu.d&&pl.d&&pu.d!==pl.d) h+='<div class="note">上字在'+esc(pu.d)+'等、下字在'+esc(pl.d)+'等，等第不一致，或為類隔。</div>';
     h+='</div>';
   }
   out.innerHTML=h;
 }
-/* ---------- tabs ---------- */
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $('#v-'+t.dataset.v).classList.add('on');
 });
 initPoem();
 const qs=new URLSearchParams(location.search);
-if(qs.get('tab')){ document.querySelector('.tab[data-v="'+qs.get('tab')+'"]')?.click(); }
+if(qs.get('tab')) document.querySelector('.tab[data-v="'+qs.get('tab')+'"]')?.click();
 if(qs.get('q')){ $('#dq').value=qs.get('q'); dictSearch(); }
 if(qs.get('up')){ $('#up').value=qs.get('up'); $('#low').value=qs.get('low')||''; fqGo(); }
-if(qs.get('c')){ show(qs.get('c'),'#panel'); }
+if(qs.get('p')) setTimeout(()=>goto(parseInt(qs.get('p'))),400);
 </script></body></html>
