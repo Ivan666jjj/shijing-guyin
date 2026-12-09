@@ -215,7 +215,7 @@ async function show(ch,sel){
   rs.forEach((r,i)=>{ const [id,fq,pos,wl,pan,up,low]=r; const d=parsePos(pos);
     h+='<div class="rd">'+(i?'<div class="small muted">又音</div>':'');
     h+='<div class="fq">'+esc(fq)+'切 <button class="play" onclick="play(\''+id+'\')">▶</button></div>';
-    h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
+    h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.r?'<span class="chip">重紐 '+esc(d.r)+'</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
     if(wl)h+='<div class="ipa"><b>王力</b>'+esc(wl)+'</div>';
     if(pan)h+='<div class="ipa"><b>潘悟雲</b>'+esc(pan)+'</div>';
     if(up)h+='<div class="small">反切：上字「'+esc(up)+'」取聲母，下字「'+esc(low)+'」取韻母與聲調。</div>';
@@ -239,7 +239,7 @@ async function fqGo(){ await Promise.all([load('dict'),load('meta'),load('audio'
   let h=''; const ids=(META.fidx[up+low]||[]);
   if(ids.length){ ids.slice(0,4).forEach(id=>{ const r=META.rec[id]; const d=parsePos(r.pos); const f=META.fan[id];
     h+='<div class="rd"><div class="fq">'+esc(up+low)+'切＝'+esc(r.head||'')+' '+(A.has(id)?'<button class="play" onclick="play(\''+id+'\')">▶</button>':'')+'</div>';
-    h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
+    h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.r?'<span class="chip">重紐 '+esc(d.r)+'</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
     h+='<div class="ipa"><b>王力</b>'+esc(r.wl||'')+'　<b>潘悟雲</b>'+esc(r.pan||'')+'</div></div>'; });
   } else {
     const ru=DICT[up], rl=DICT[low];
