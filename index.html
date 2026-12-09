@@ -106,10 +106,16 @@ footer a{color:var(--accent)}
 @media(max-width:1020px){aside{width:300px;padding:22px}main{padding:30px 30px 70px}}
 @media(max-width:900px){.wrap{display:block}.sub{display:none}header.top{padding:0 18px;height:58px}.bt em{display:none}.tabs{gap:18px}#mob{display:block}nav{display:none}aside{width:auto;position:static;max-height:none;border-left:0;padding:0 16px 40px}aside .card{border-left:0;border-right:0;margin:0 -16px;padding:20px 16px}main{max-width:100%;overflow-x:hidden;padding:22px 16px 60px}footer{padding:18px 16px 50px}}
 
+
+.paudio{display:flex;align-items:center;gap:8px;margin:2px 0 18px;flex-wrap:wrap}
+.plab{font-size:11px;letter-spacing:.18em;color:var(--mut)}
+.pbtn{font:inherit;font-size:12.5px;border:1px solid rgba(42,36,29,.16);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer}
+.pbtn.on{background:#2a241d;color:#f7f3ea;border-color:#2a241d}
+/*PA*/
 </style></head><body>
 <header class="top">
   <a class="brand" href="./"><span class="logo"></span><span class="bt"><b>古音</b><em>GUYIN</em></span></a>
-  <nav class="tabs"><button class="tab on" data-v="poem">詩文</button><button class="tab" data-v="dict">字表</button><button class="tab" data-v="fq">反切</button></nav>
+  <nav class="tabs"><button class="tab on" data-v="poem">詩文</button><button class="tab" data-v="dict">字表</button><button class="tab" data-v="fq">反切</button><a class="tab" href="yinxue.html" style="text-decoration:none;line-height:1.4">音系</a></nav>
 </header>
 
 <div class="view on" id="v-poem"><div class="wrap"><nav id="nav"></nav><main id="main"></main><aside id="panel"><h2>字音</h2><p class="small muted">點擊詩中的字，查看《廣韻》反切、音韻地位與擬音，並可試聽示意讀法。</p></aside></div></div>
@@ -125,12 +131,21 @@ async function load(n){ if(n==='works'&&W)return W; if(n==='dict'&&DICT)return D
  const j=await fetch('data/'+n+'.json').then(r=>r.json()); if(n==='works')W=j; if(n==='dict')DICT=j; if(n==='meta')META=j; if(n==='audio')AUDIO=j; if(n==='pdict')PDICT=j; return j; }
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const isC=c=>/[\u3400-\u9fff\uf900-\ufaff]/.test(c);
-function parsePos(p){const m=/^(.)([開合])?([一二三四五六七八九])?(.+)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',y:m[4],t:m[5]}:{m:p,k:'',d:'',y:'',t:''}}
+function parsePos(p){const m=/^(.)(開|合)?([一二三四])([ABC])?(.+?)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',r:m[4]||'',y:m[5],t:m[6]}:{m:p,k:'',d:'',r:'',y:'',t:''}}
+let PAUDIO={},paCur=null;
+async function loadPoemAudio(){ try{ PAUDIO=await fetch('data/poem_audio.json').then(r=>r.json()); }catch(e){ PAUDIO={}; } }
+const AUDIO_BASE='https://cdn.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main';
+function playPoem(id,v,btn){ const p=PAUDIO[id]&&PAUDIO[id][v]; if(!p) return;
+ if(paCur){ paCur.pause(); document.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('on')); }
+ const a=new Audio(AUDIO_BASE+'/'+p.path);
+ a.play().catch(()=>{ new Audio('https://ivan666jjj.github.io/shijing-guyin-audio/'+p.path).play().catch(()=>{}); });
+ btn.classList.add('on'); paCur=a; a.onended=()=>{ btn.classList.remove('on'); paCur=null; };
+}
 function play(id){ const a=new Audio('audio/'+id+'.ogg'); a.play().catch(()=>{ new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin@main/audio/'+id+'.ogg').play().catch(()=>{}); }); }
 
 /* 詩文 */
 let cur=0, filter='', openG=new Set(['周南']);
-async function initPoem(){ await load('works'); renderNav(); renderPoem(); }
+async function initPoem(){ await Promise.all([load('works'),loadPoemAudio()]); renderNav(); renderPoem(); }
 function groupsOf(){ const order=[],map=new Map();
   for(const w of W.works){ if(!map.has(w.group)){map.set(w.group,[]);order.push(w.group);} map.get(w.group).push(w); }
   return {order,map};
@@ -168,9 +183,13 @@ function renderPoem(){ const w=W.works[cur];
       h+='<span class="ch'+(rh?' rh':'')+'" data-c="'+c+'" title="'+(rh?('韻腳 · 韻部 '+(w.bus||[]).join('/')):'')+'">'+c+'</span>'; } else h+=esc(c);} h+='</div>'; });
     h+='</div>'; });
   if((w.bus||[]).length) h+='<div class="note">本篇韻部：'+esc(w.bus.join('、'))+'（韻腳以底色標出；據郭錫良《漢字古音表稿》韻譜）</div>';
+  if(PAUDIO[w.id]){ h+='<div class="paudio"><span class="plab">誦讀</span>';
+    [['modern','普通話'],['zhiyan','中古音'],['wangli','王力']].forEach(function(kv){ if(PAUDIO[w.id][kv[0]]) h+='<button class="pbtn" data-v="'+kv[0]+'">'+kv[1]+'</button>'; });
+    h+='</div><div class="small muted" style="margin:-10px 0 16px">朗讀：廌言 Zhiyan（cinix）· 普通話 Edge TTS · AI 合成</div>'; }
   h+='<div class="pager"><button id="pv">← 上一篇</button><span>'+esc(w.group)+'</span><button id="nx">下一篇 →</button></div>';
   $('#main').innerHTML=h;
   $('#main').querySelectorAll('.ch').forEach(el=>el.onclick=()=>show(el.dataset.c,'#panel'));
+  $('#main').querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>playPoem(w.id,b.dataset.v,b));
   $('#mob').onchange=e=>goto(parseInt(e.target.value));
   $('#pv').onclick=()=>goto((cur-1+W.works.length)%W.works.length);
   $('#nx').onclick=()=>goto((cur+1)%W.works.length);
