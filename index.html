@@ -131,16 +131,23 @@ async function load(n){ if(n==='works'&&W)return W; if(n==='dict'&&DICT)return D
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const isC=c=>/[\u3400-\u9fff\uf900-\ufaff]/.test(c);
 function parsePos(p){const m=/^(.)(開|合)?([一二三四])([ABC])?(.+?)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',r:m[4]||'',y:m[5],t:m[6]}:{m:p,k:'',d:'',r:'',y:'',t:''}}
-let PAUDIO={},paCur=null;
+let PAUDIO={},paAudio=null,paSrc='',paBtn=null,charAudio=null;
 async function loadPoemAudio(){ try{ PAUDIO=await jget('poem_audio'); }catch(e){ PAUDIO={}; } }
 const AUDIO_BASE='https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main';
+const AUDIO_FB='https://ivan666jjj.github.io/shijing-guyin-audio';
+function stopPoemAudio(){ if(paAudio){ try{paAudio.pause();}catch(e){} } if(paBtn) paBtn.classList.remove('on'); paAudio=null; paBtn=null; paSrc=''; }
 function playPoem(id,v,btn){ const p=PAUDIO[id]&&PAUDIO[id][v]; if(!p) return;
- if(paCur){ paCur.pause(); document.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('on')); }
- const a=new Audio(AUDIO_BASE+'/'+p.path);
- a.play().catch(()=>{ new Audio('https://ivan666jjj.github.io/shijing-guyin-audio/'+p.path).play().catch(()=>{}); });
- btn.classList.add('on'); paCur=a; a.onended=()=>{ btn.classList.remove('on'); paCur=null; };
+ const src=AUDIO_BASE+'/'+p.path;
+ if(paSrc===src && paAudio){ if(paAudio.paused){ paAudio.play().catch(()=>{}); btn.classList.add('on'); } else { paAudio.pause(); btn.classList.remove('on'); } return; }
+ stopPoemAudio();
+ const a=new Audio(src); paAudio=a; paSrc=src; paBtn=btn;
+ a.onended=()=>{ btn.classList.remove('on'); if(paAudio===a){ paAudio=null; paBtn=null; paSrc=''; } };
+ a.onerror=()=>{ if(a.dataset.fb) return; a.dataset.fb='1'; a.src=AUDIO_FB+'/'+p.path; a.play().catch(()=>{}); };
+ const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{ if(a.dataset.fb) return; a.dataset.fb='1'; a.src=AUDIO_FB+'/'+p.path; a.play().catch(()=>{}); });
+ btn.classList.add('on');
 }
-function play(id){ const a=new Audio('audio/'+id+'.ogg'); a.play().catch(()=>{ new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin@main/audio/'+id+'.ogg').play().catch(()=>{}); }); }
+function play(id){ if(charAudio){ try{charAudio.pause();}catch(e){} } const a=new Audio('audio/'+id+'.ogg'); charAudio=a;
+ a.play().catch(()=>{ const b=new Audio('https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin@main/audio/'+id+'.ogg'); charAudio=b; b.play().catch(()=>{}); }); }
 
 /* 詩文 */
 let cur=0, filter='', openG=new Set(['周南']);
@@ -170,7 +177,7 @@ function renderNav(){ const {order,map}=groupsOf(); const nav=$('#nav');
   $('#nq').addEventListener('input',e=>{ filter=e.target.value; renderNav(); setTimeout(()=>{const el=$('#nq'); if(el){el.focus(); el.selectionStart=el.value.length;}},0); });
 }
 function goto(i){ cur=i; const w=W.works[i]; openG.add(w.group); renderNav(); renderPoem(); window.scrollTo({top:0}); }
-function renderPoem(){ const w=W.works[cur];
+function renderPoem(){ stopPoemAudio(); const w=W.works[cur];
   const {order,map}=groupsOf();
   let sel='<select id="mob">';
   order.forEach(g=>{ sel+='<optgroup label="'+esc(g)+'">'; map.get(g).forEach(x=>{ const i=W.works.indexOf(x); sel+='<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(x.title)+'</option>'; }); sel+='</optgroup>'; });
