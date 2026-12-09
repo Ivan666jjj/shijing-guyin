@@ -5,12 +5,12 @@
 :root{--paper:#f7f2e8;--ink:#221d17;--soft:#6f6353;--line:#dccfb8;--accent:#8a3b2e;--hl:#efe0c0;--card:#fdfaf3}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.85;min-height:100vh;display:flex;flex-direction:column}
+body{overflow-x:hidden;font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.85;min-height:100vh;display:flex;flex-direction:column}
 .view{flex:1}footer{margin-top:auto}aside:empty{display:none}
 header{padding:24px 26px 0}
 .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 h1{margin:0;font-size:26px;letter-spacing:.16em;font-weight:600}
-.sub{color:var(--soft);font-size:12.5px;letter-spacing:.06em}
+.sub{color:var(--soft);font-size:12.5px;letter-spacing:.06em;min-width:0;word-break:break-word}
 .tabs{display:flex;gap:2px;margin-top:14px;border-bottom:1px solid var(--line)}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:8px 16px;font:inherit;font-size:14.5px;color:var(--soft);cursor:pointer;letter-spacing:.08em}
 .tab.on{color:var(--accent);border-bottom-color:var(--accent)}
@@ -28,6 +28,7 @@ nav input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius
 .gitems button:hover{background:var(--hl)}
 .gitems button.on{color:var(--accent);font-weight:600;background:var(--hl)}
 main{flex:1;min-width:0;padding:20px 30px 60px;max-width:700px}
+#mob{display:none;width:100%;margin:0 0 12px;padding:8px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;font:inherit;font-size:15px}
 .wtitle{font-size:23px;letter-spacing:.1em;margin:2px 0 2px}
 .wmeta{color:var(--soft);font-size:12.5px;margin-bottom:16px}
 .sec{margin-bottom:20px}
@@ -63,7 +64,7 @@ aside h2{font-size:13px;margin:0 0 8px;letter-spacing:.12em;color:var(--soft);fo
 .note{font-size:12px;color:var(--soft);margin-top:10px}
 footer{border-top:1px solid var(--line);padding:18px 26px 55px;color:var(--soft);font-size:11.5px;line-height:1.9}
 footer a{color:var(--accent);text-decoration:none}
-@media(max-width:900px){nav{display:none}aside{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}main{padding:16px}.wrap{display:block}}
+@media(max-width:900px){.sub{display:none}header{padding:18px 16px 0}main{max-width:100%;overflow-x:hidden}select{max-width:100%}#mob{display:block}nav{display:none}aside{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}main{padding:16px}.wrap{display:block}}
 </style></head><body>
 <header><div class="brand"><h1>詩文古音</h1><span class="sub">《廣韻》音系 · 王力／潘悟雲擬音 · 詩經 305 篇 · 楚辭 17 篇</span></div>
 <div class="tabs"><button class="tab on" data-v="poem">詩文</button><button class="tab" data-v="dict">字表</button><button class="tab" data-v="fq">反切</button></div></header>
@@ -75,10 +76,10 @@ footer a{color:var(--accent);text-decoration:none}
 <footer>詩文：Project Gutenberg《詩經》（PD）、維基文庫《楚辭》（PD-old）；《廣韻》數據 <a href="https://github.com/nk2028/tshet-uinh-data">tshet-uinh-data</a>（CC0）；擬音 <a href="https://github.com/nk2028/tshet-uinh-examples">tshet-uinh-examples</a>（MIT）；韻部據郭錫良《漢字古音表稿》。<br>
 音頻為 eSpeak 音素拼接之<b>示意讀法</b>：只擬音節，未擬調值；中古音不等於《詩經》時代實際語音。</footer>
 <script>
-let W=null, DICT=null, META=null, AUDIO=null;
+let W=null, DICT=null, META=null, AUDIO=null, PDICT=null;
 const $=s=>document.querySelector(s);
-async function load(n){ if(n==='works'&&W)return W; if(n==='dict'&&DICT)return DICT; if(n==='meta'&&META)return META; if(n==='audio'&&AUDIO)return AUDIO;
- const j=await fetch('data/'+n+'.json').then(r=>r.json()); if(n==='works')W=j; if(n==='dict')DICT=j; if(n==='meta')META=j; if(n==='audio')AUDIO=j; return j; }
+async function load(n){ if(n==='works'&&W)return W; if(n==='dict'&&DICT)return DICT; if(n==='meta'&&META)return META; if(n==='audio'&&AUDIO)return AUDIO; if(n==='pdict'&&PDICT)return PDICT;
+ const j=await fetch('data/'+n+'.json').then(r=>r.json()); if(n==='works')W=j; if(n==='dict')DICT=j; if(n==='meta')META=j; if(n==='audio')AUDIO=j; if(n==='pdict')PDICT=j; return j; }
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const isC=c=>/[\u3400-\u9fff\uf900-\ufaff]/.test(c);
 function parsePos(p){const m=/^(.)([開合])?([一二三四五六七八九])?(.+)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',y:m[4],t:m[5]}:{m:p,k:'',d:'',y:'',t:''}}
@@ -113,7 +114,11 @@ function renderNav(){ const {order,map}=groupsOf(); const nav=$('#nav');
 }
 function goto(i){ cur=i; const w=W.works[i]; openG.add(w.group); renderNav(); renderPoem(); window.scrollTo({top:0}); }
 function renderPoem(){ const w=W.works[cur];
-  let h='<div class="wtitle">'+esc(w.title)+'</div><div class="wmeta">'+esc(w.kind)+(w.meta?(' · '+esc(w.meta)):'')+'</div>';
+  const {order,map}=groupsOf();
+  let sel='<select id="mob">';
+  order.forEach(g=>{ sel+='<optgroup label="'+esc(g)+'">'; map.get(g).forEach(x=>{ const i=W.works.indexOf(x); sel+='<option value="'+i+'"'+(i===cur?' selected':'')+'>'+esc(x.title)+'</option>'; }); sel+='</optgroup>'; });
+  sel+='</select>';
+  let h=sel+'<div class="wtitle">'+esc(w.title)+'</div><div class="wmeta">'+esc(w.kind)+(w.meta?(' · '+esc(w.meta)):'')+'</div>';
   w.chapters.forEach((lines,ci)=>{ const lab=w.ch_bus&&w.ch_bus[ci]?('第'+(ci+1)+'章 · 韻部 '+esc(w.ch_bus[ci])):('第'+(ci+1)+'章');
     h+='<div class="sec"><div class="lab">'+lab+'</div>';
     lines.forEach(line=>{ h+='<div class="line">'; for(const c of line){ if(isC(c)){ const rh=(w.rhyme||[]).includes(c);
@@ -123,20 +128,24 @@ function renderPoem(){ const w=W.works[cur];
   h+='<div class="pager"><button id="pv">← 上一篇</button><span>'+esc(w.group)+'</span><button id="nx">下一篇 →</button></div>';
   $('#main').innerHTML=h;
   $('#main').querySelectorAll('.ch').forEach(el=>el.onclick=()=>show(el.dataset.c,'#panel'));
+  $('#mob').onchange=e=>goto(parseInt(e.target.value));
   $('#pv').onclick=()=>goto((cur-1+W.works.length)%W.works.length);
   $('#nx').onclick=()=>goto((cur+1)%W.works.length);
 }
 /* 字音面板 */
-async function show(ch,sel){ await Promise.all([load('dict'),load('meta'),load('audio')]); const A=new Set(AUDIO); const rs=DICT[ch]||[];
+async function show(ch,sel){
+  $(sel).innerHTML='<h2>字音</h2><div class="big">'+esc(ch)+'</div><p class="small muted">正在載入…</p>';
+  try{ await load('pdict'); }catch(e){ $(sel).innerHTML='<p class="small muted">字表載入失敗，請重試。</p>'; return; }
+  const rs=PDICT[ch]||[];
   let h='<h2>字音</h2><div class="big">'+esc(ch)+'</div>';
   if(!rs.length){ h+='<p class="small muted">《廣韻》未收此字。</p>'; $(sel).innerHTML=h; return; }
-  rs.forEach((r,i)=>{ const [id,fq,pos]=r; const d=parsePos(pos); const rec=META.rec[id]||{};
+  rs.forEach((r,i)=>{ const [id,fq,pos,wl,pan,up,low]=r; const d=parsePos(pos);
     h+='<div class="rd">'+(i?'<div class="small muted">又音</div>':'');
-    h+='<div class="fq">'+esc(fq)+'切 '+(A.has(id)?'<button class="play" onclick="play(\''+id+'\')">▶</button>':'')+'</div>';
+    h+='<div class="fq">'+esc(fq)+'切 <button class="play" onclick="play(\''+id+'\')">▶</button></div>';
     h+='<div class="chips">'+(d.m?'<span class="chip">母 '+esc(d.m)+'</span>':'')+(d.k?'<span class="chip">'+esc(d.k)+'</span>':'')+(d.d?'<span class="chip">'+esc(d.d)+'等</span>':'')+(d.y?'<span class="chip">韻 '+esc(d.y)+'</span>':'')+(d.t?'<span class="chip">'+esc(d.t)+'聲</span>':'')+'</div>';
-    if(rec.wl)h+='<div class="ipa"><b>王力</b>'+esc(rec.wl)+'</div>';
-    if(rec.pan)h+='<div class="ipa"><b>潘悟雲</b>'+esc(rec.pan)+'</div>';
-    const f=META.fan[id]; if(f&&f[0])h+='<div class="small">上字「'+esc(f[0])+'」（'+esc(f[2])+'），取聲母；下字「'+esc(f[1])+'」（'+esc(f[3])+'），取韻母與聲調。</div>';
+    if(wl)h+='<div class="ipa"><b>王力</b>'+esc(wl)+'</div>';
+    if(pan)h+='<div class="ipa"><b>潘悟雲</b>'+esc(pan)+'</div>';
+    if(up)h+='<div class="small">反切：上字「'+esc(up)+'」取聲母，下字「'+esc(low)+'」取韻母與聲調。</div>';
     h+='</div>'; });
   $(sel).innerHTML=h;
 }
@@ -176,10 +185,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $('#v-'+t.dataset.v).classList.add('on');
 });
-initPoem();
+initPoem().then(()=>{ const idle=window.requestIdleCallback||setTimeout; idle(()=>{ load('pdict'); load('audio'); }, 600); });
 const qs=new URLSearchParams(location.search);
 if(qs.get('tab')) document.querySelector('.tab[data-v="'+qs.get('tab')+'"]')?.click();
 if(qs.get('q')){ $('#dq').value=qs.get('q'); dictSearch(); }
 if(qs.get('up')){ $('#up').value=qs.get('up'); $('#low').value=qs.get('low')||''; fqGo(); }
 if(qs.get('p')) setTimeout(()=>goto(parseInt(qs.get('p'))),400);
+if(qs.get('c')) setTimeout(()=>show(qs.get('c'),'#panel'),800);
 </script></body></html>
