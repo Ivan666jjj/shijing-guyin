@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head><meta charset="utf-8"><link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>古音 · 詩經楚辭唐宋</title>
 <style>
 
@@ -124,13 +124,15 @@ footer a{color:var(--accent)}
 <script>
 let W=null, DICT=null, META=null, AUDIO=null, PDICT=null;
 const $=s=>document.querySelector(s);
+const DBASE='https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main/data/';
+async function jget(n){ try{ const r=await fetch(DBASE+n+'.json'); if(!r.ok) throw 0; return await r.json(); }catch(e){ return await fetch('data/'+n+'.json').then(r=>r.json()); } }
 async function load(n){ if(n==='works'&&W)return W; if(n==='dict'&&DICT)return DICT; if(n==='meta'&&META)return META; if(n==='audio'&&AUDIO)return AUDIO; if(n==='pdict'&&PDICT)return PDICT;
- const j=await fetch('data/'+n+'.json').then(r=>r.json()); if(n==='works')W=j; if(n==='dict')DICT=j; if(n==='meta')META=j; if(n==='audio')AUDIO=j; if(n==='pdict')PDICT=j; return j; }
+ const j=await jget(n); if(n==='works')W=j; if(n==='dict')DICT=j; if(n==='meta')META=j; if(n==='audio')AUDIO=j; if(n==='pdict')PDICT=j; return j; }
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const isC=c=>/[\u3400-\u9fff\uf900-\ufaff]/.test(c);
 function parsePos(p){const m=/^(.)(開|合)?([一二三四])([ABC])?(.+?)([平上去入])$/.exec(p);return m?{m:m[1],k:m[2]||'',d:m[3]||'',r:m[4]||'',y:m[5],t:m[6]}:{m:p,k:'',d:'',r:'',y:'',t:''}}
 let PAUDIO={},paCur=null;
-async function loadPoemAudio(){ try{ PAUDIO=await fetch('data/poem_audio.json').then(r=>r.json()); }catch(e){ PAUDIO={}; } }
+async function loadPoemAudio(){ try{ PAUDIO=await jget('poem_audio'); }catch(e){ PAUDIO={}; } }
 const AUDIO_BASE='https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main';
 function playPoem(id,v,btn){ const p=PAUDIO[id]&&PAUDIO[id][v]; if(!p) return;
  if(paCur){ paCur.pause(); document.querySelectorAll('.pbtn').forEach(x=>x.classList.remove('on')); }
