@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8">
 <title>韻鏡 · 古音</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
 <style>
 :root{--bg:#f7f3ea;--ink:#2a241d;--mut:#736a5e;--ac:#9e3a2c;--hair:rgba(42,36,29,.16)}
 *{box-sizing:border-box}
@@ -36,52 +37,43 @@ footer{border-top:1px solid var(--hair);margin-top:26px;padding-top:14px;font-si
 <div class="tabs"><a class="tab" href="yinxue.html">三十六字母</a><a class="tab" href="yinxue.html">韻類</a><a class="tab on" href="yunjing.html">韻鏡</a></div></div></header>
 <main>
 <h1>韻鏡 · 四十三轉</h1>
-<p class="lede">橫看二十三字母，豎看四聲四等。點格中字可聽該小韻示意讀法；空格以「○」標示。位置與音韻地位據 tshet-uinh-data（CC0）與 uinh-kyaengh（MIT）。</p>
+<p class="lede">橫看二十三字母，豎看四聲四等。點格中字可聽該小韻示意讀法；空格以「○」標示。按轉分片載入，只取當前圖。</p>
 <div class="chips" id="shes"></div>
-<div class="nav"><button id="prev">← 上一轉</button><b id="zlabel"></b><button id="next">下一轉 →</button>
+<div class="nav"><button id="prev">← 上一轉</button><b id="zlabel">載入中…</b><button id="next">下一轉 →</button>
 <select id="zsel" style="font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--hair);background:transparent;color:inherit"></select></div>
 <div class="meta" id="meta"></div>
 <div class="gridwrap"><table id="grid"></table></div>
 <div class="panel" id="panel"><span class="note">點擊格中字查看音韻地位與試聽。</span></div>
-<p class="note">《韻鏡》影印可對照 Wikimedia Commons（Public Domain）。本頁只呈現結構與字位，不複製書影；「○」依底本空缺。又音字只取與格位相合的一讀。</p>
+<p class="note">《韻鏡》影印可對照 Wikimedia Commons（Public Domain）。本頁只呈現結構與字位；「○」依底本空缺。又音字只取與格位相合的一讀。</p>
 <footer>數據：tshet-uinh-data（CC0）· uinh-kyaengh（MIT）· 音頻 eSpeak 音素示意</footer>
 </main>
 <script>
 const DBASE='https://testingcf.jsdelivr.net/gh/Ivan666jjj/shijing-guyin-audio@main/data/';
-let D=null;
-async function boot(){ try{ D=await fetch(DBASE+'yunjing.json').then(r=>r.json()); }catch(e){ D=await fetch('data/yunjing.json').then(r=>r.json()); } render(); }
 const $=s=>document.querySelector(s);
 const SHES=['通','江','止','遇','蟹','臻','山','效','果','假','宕','梗','曾','流','深','咸'];
-let z=1, she='';
-const cellsBy={}; D.cells.forEach(x=>{ (cellsBy[x.z]=cellsBy[x.z]||[]).push(x); });
-$('#shes').innerHTML='<button class="chip on" data-s="">全部</button>'+SHES.map(s=>'<button class="chip" data-s="'+s+'">'+s+'</button>').join('');
-$('#shes').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ $('#shes').querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); she=c.dataset.s; z=nextZ(1); render(); });
-$('#zsel').innerHTML=Array.from({length:43},(_,i)=>{const n=i+1,t=D.trans[n];return '<option value="'+n+'">第'+n+'轉 · '+(t?t.yuns:'')+'</option>';}).join('');
-$('#zsel').onchange=e=>{ z=+e.target.value; render(); };
-$('#prev').onclick=()=>{ z=nextZ(-1); render(); };
-$('#next').onclick=()=>{ z=nextZ(1); render(); };
-function okZ(n){ return D.trans[n] && (!she || D.trans[n].she.split('/').includes(she)); }
+let META=null, ZC={}, z=1, she='', curA=null;
+async function jget(path){ try{ const r=await fetch(DBASE+path); if(!r.ok) throw 0; return await r.json(); }catch(e){ return await fetch('data/'+path).then(r=>r.json()); } }
+function okZ(n){ return META && META.trans[n] && (!she || META.trans[n].she.split('/').includes(she)); }
 function nextZ(step){ let n=z; for(let i=0;i<43;i++){ n=((n-1+step+43)%43)+1; if(okZ(n)) return n; } return z; }
-let curA=null;
+async function loadZ(n){ if(ZC[n]) return; ZC[n]=await jget('yunjing/'+String(n).padStart(2,'0')+'.json'); }
 function play(id){ if(!id) return; if(curA) curA.pause(); curA=new Audio('audio/'+id+'.ogg'); curA.play().catch(()=>{}); }
-function render(){
- const t=D.trans[z]||{}; $('#zlabel').textContent='第 '+z+' 轉'; $('#zsel').value=z;
- $('#meta').textContent=(t.nei||'')+'轉 · '+(t.she||'')+'攝 · 韻目 '+(t.yuns||'')+' · '+(t.kai||'')+' · 等 '+(t.deng||'')+' · '+t.n+' 字';
- const by={}; (cellsBy[z]||[]).forEach(x=>{ by[x.r+','+x.c]=x; });
- let h='<tr><th></th>'+D.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
- for(let r=1;r<=16;r++){
-  h+='<tr><td class="rl">'+D.rows[r-1]+'</td>';
-  for(let c=1;c<=23;c++){ const x=by[r+','+c];
-   h+='<td>'+(x?('<button class="cell" data-ch="'+x.ch+'" data-id="'+(x.id||'')+'" data-pos="'+(x.pos||'')+'" data-ipa="'+(x.ipa||'')+'">'+x.ch+'</button>'):'<span class="empty">○</span>')+'</td>';
-  }
-  h+='</tr>';
- }
+function render(){ const t=META.trans[z]||{}; $('#zlabel').textContent='第 '+z+' 轉'; $('#zsel').value=z;
+ $('#meta').textContent=(t.she||'')+'攝 · 韻目 '+(t.yuns||'')+' · '+(t.kai||'')+' · 等 '+(t.deng||'')+' · '+t.n+' 字';
+ const by={}; ((ZC[z]&&ZC[z].cells)||[]).forEach(x=>{ by[x.r+','+x.c]=x; });
+ let h='<tr><th></th>'+META.cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+ for(let r=1;r<=16;r++){ h+='<tr><td class="rl">'+META.rows[r-1]+'</td>';
+  for(let c=1;c<=23;c++){ const x=by[r+','+c]; h+='<td>'+(x?('<button class="cell" data-ch="'+x.ch+'" data-id="'+(x.id||'')+'" data-pos="'+(x.pos||'')+'" data-ipa="'+(x.ipa||'')+'">'+x.ch+'</button>'):'<span class="empty">○</span>')+'</td>'; }
+  h+='</tr>'; }
  $('#grid').innerHTML=h;
- $('#grid').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{
-  $('#panel').innerHTML='<b>'+b.dataset.ch+'</b><span class="sub">'+(b.dataset.pos||'')+'</span>'
-   +'<div class="row">王力擬音：'+(b.dataset.ipa||'—')+'　小韻 '+(b.dataset.id||'—')+'</div>';
-  play(b.dataset.id);
- });
+ $('#grid').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{ $('#panel').innerHTML='<b>'+b.dataset.ch+'</b><span class="sub">'+(b.dataset.pos||'')+'</span><div class="row">王力擬音：'+(b.dataset.ipa||'—')+'　小韻 '+(b.dataset.id||'—')+'</div>'; play(b.dataset.id); });
 }
-boot();
+async function go(n){ z=n; await loadZ(z); render(); loadZ(nextZ(1)).catch(()=>{}); loadZ(nextZ(-1)).catch(()=>{}); }
+(async()=>{ META=await jget('yunjing/meta.json');
+ $('#shes').innerHTML='<button class="chip on" data-s="">全部</button>'+SHES.map(s=>'<button class="chip" data-s="'+s+'">'+s+'</button>').join('');
+ $('#shes').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ $('#shes').querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); she=c.dataset.s; go(nextZ(1)); });
+ $('#zsel').innerHTML=Array.from({length:43},(_,i)=>{const n=i+1,t=META.trans[n];return '<option value="'+n+'">第'+n+'轉 · '+(t?t.yuns:'')+'</option>';}).join('');
+ $('#zsel').onchange=e=>go(+e.target.value);
+ $('#prev').onclick=()=>go(nextZ(-1)); $('#next').onclick=()=>go(nextZ(1));
+ await go(1);
+})();
 </script></html>
