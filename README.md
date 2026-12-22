@@ -8,6 +8,8 @@
 - 深鏈：`?tab=dict&q=字`、`?tab=fq&up=德&low=紅`、`?p=序號`、`?corpus=tang&author=李白`。
 
 ## 數據與授權
+
+- 代码：MIT（`LICENSE`）；第三方来源与逐项授权见 `THIRD_PARTY_NOTICES.md` 与 `LICENSE-DATA.md`
 - 《廣韻》：nk2028/tshet-uinh-data（CC0-1.0）
 - 擬音：nk2028/tshet-uinh-examples（MIT）
 - 詩文：Project Gutenberg（PD）、維基文庫《楚辭》（PD-old）、chinese-poetry（MIT）
