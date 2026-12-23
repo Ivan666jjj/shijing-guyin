@@ -364,7 +364,7 @@ async function openCorpusPoem(k,p){
 }
 (async function(){ const qs4=new URLSearchParams(location.search); const k=qs4.get('corpus'); if(!k) return; for(let i=0;i<100;i++){ if(typeof W!=='undefined' && W && W.works && document.querySelector('#main .wtitle')) break; await new Promise(function(r){setTimeout(r,120);}); } await openCorpus(k); if(qs4.get('author')) await showAuthor(k,qs4.get('author')); else if(qs4.get('shard')) await browseShard(k,parseInt(qs4.get('shard'))); const pid=qs4.get('poem'); if(pid){ const s0=parseInt(qs4.get('shard')||'0',10); const poems=await fetch('data/corpus/'+k+'/'+String(s0).padStart(3,'0')+'.json').then(function(r){return r.json();}); const p=poems.find(function(x){return String(x.id)===pid;}); if(p){ cList=poems; await openCorpusPoem(k,p); } } })();
 
-initPoem().then(()=>{ const idle=window.requestIdleCallback||setTimeout; idle(()=>{ load('pdict'); load('audio'); }, 600); });
+initPoem().then(()=>{ const run=()=>{ load('pdict'); load('audio'); }; if(window.requestIdleCallback) requestIdleCallback(run, {timeout:600}); else setTimeout(run, 600); });
 const qs=new URLSearchParams(location.search);
 if(qs.get('tab')) document.querySelector('.tab[data-v="'+qs.get('tab')+'"]')?.click();
 if(qs.get('q')){ $('#dq').value=qs.get('q'); dictSearch(); }
