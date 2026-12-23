@@ -86,4 +86,5 @@ $('#schips').innerHTML='<button class="chip on" data-s="">全部</button>'+SHES.
 $('#schips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ $('#schips').querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); renderRimes(c.dataset.s); });
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on'); const v=t.dataset.v; $('#letters').style.display=v==='letters'?'':'none'; $('#rimes').style.display=v==='rimes'?'':'none'; });
 renderLetters(); renderRimes('');
-</script></html>
+</script><script defer src="/hit-ymy.js"></script>
+</html>
